@@ -1,70 +1,70 @@
-# Fonetik Çevirici (TR ⇄ Grek)
+# Phonetic Transliterator (TR ⇄ Greek)
 
-Türkçe ve Grek alfabesi arasında kural tabanlı çift yönlü fonetik transliterasyon gerçekleştiren, harici bağımlılık gerektirmeyen masaüstü uygulaması.
+A zero-dependency desktop application that performs rule-based bidirectional phonetic transliteration between the Turkish and Greek alphabets.
 
-## Özellikler
+## Features
 
-- **Çift Yönlü ve Gerçek Zamanlı Dönüşüm:** Klavye girişi (`<KeyRelease>`) ile anlık olarak Türkçe'den Grek alfabesine (`tr_to_el`) ve Grek alfabesinden Türkçe'ye (`el_to_tr`) dönüşüm yapar.
-- **Bağlamsal Fonetik Kurallar:**
-  - Bileşik ünsüz ve ünlü gruplarının öncelikli eşlenmesi (`nd` → `νντ`, `nt` → `νθ`, `b` → `μπ`, `d` → `ντ`, `c` → `τζ`, `ç` → `τσ`, `u` → `ου`).
-  - Diftong ve yarı-ünlü ayrımı (`va` → `υα`, `ev/ef` → `ευ`, `av/af` → `αυ`, ünlü komşuluğundaki `ι` ↔ `y`).
-  - Ünlü çevresine göre `γ` karakterinin `g` veya `ğ` olarak çözümlenmesi.
-  - Kelime sonundaki standart sigma (`σ`) karakterinin final sigma (`ς`) formuna otomatik dönüşümü.
-- **Yön Değiştirme ve Pano Entegrasyonu:** Tek tıkla çeviri yönünü tersine çevirerek mevcut çıktıyı girdi alanına aktarır ve sonucu sistem panosuna kopyalar.
-- **Karanlık Tema (Dark Mode) Arayüz:** Yüksek kontrastlı, yeniden boyutlandırılabilir `tkinter` masaüstü penceresi.
+- **Bidirectional & Real-Time Conversion:** Converts text instantaneously between Turkish and Greek (`tr_to_el` and `el_to_tr`) on keyboard input (`<KeyRelease>`).
+- **Contextual Phonetic Rules:**
+  - Priority mapping for compound consonant and vowel clusters (`nd` → `νντ`, `nt` → `νθ`, `b` → `μπ`, `d` → `ντ`, `c` → `τζ`, `ç` → `τσ`, `u` → `ου`).
+  - Diphthong and semivowel differentiation (`va` → `υα`, `ev/ef` → `ευ`, `av/af` → `αυ`, vowel-adjacent `ι` ↔ `y`).
+  - Contextual resolution of `γ` into `g` or `ğ` based on surrounding vowels.
+  - Automatic conversion of word-final standard sigma (`σ`) to final sigma (`ς`).
+- **Direction Swap & Clipboard Integration:** Reverses the active transliteration direction with one click—transferring the current output into the input field—and copies the result to the system clipboard.
+- **Dark Mode Interface:** High-contrast, resizable `tkinter` desktop window.
 
-## Gereksinimler
+## Requirements
 
 - Python 3.x
-- Standart Python kütüphaneleri (`re`, `tkinter` — ek paket kurulumu gerektirmez)
+- Python Standard Library (`re`, `tkinter` — no external package installation required)
 
-> **Not:** Bazı Linux dağıtımlarında `tkinter` ayrı bir sistem paketi olarak kurulur (`sudo apt install python3-tk`). Windows ve macOS kurulumlarında varsayılan olarak gelir.
+> **Note:** On some Linux distributions, `tkinter` is distributed as a separate system package (`sudo apt install python3-tk`). It is included by default in standard Windows and macOS Python installations.
 
-## Kurulum ve Çalıştırma
+## Installation & Running
 
-1. Proje deposunu yerel ortamınıza klonlayın veya kaynak dosyasını (`phonetic.py`) bilgisayarınıza kaydedin:
+1. Clone the repository to your local machine or save the source file (`phonetic.py`):
 
 ```bash
 git clone https://github.com/serkenk/phonetic-transliteration-tr-gr.git
 ```
 
-2. Uygulamayı başlatın:
+2. Run the application:
 
 ```bash
 python phonetic.py
 ```
 
-## Kullanım
+## Usage
 
-1. Üst çubuktan aktif çeviri yönünü doğrulayın (**Türkçe → Grek Alfabesi** veya **Grek Alfabesi → Türkçe**).
-2. **GİRDİ** alanına metin yazın veya yapıştırın; dönüştürülmüş metin **SONUÇ** alanında anlık olarak görünür.
-3. Mevcut çıktıyı girdi olarak kullanıp ters yönde çeviri yapmak için **⇄ Değiştir** butonuna tıklayın.
-4. Üretilen metni sistem panosuna aktarmak için **Metni Kopyala** butonunu kullanın.
+1. Verify the active transliteration direction on the top bar (**Türkçe → Grek Alfabesi** or **Grek Alfabesi → Türkçe**).
+2. Type or paste text into the **GİRDİ** (Input) field; the transliterated output appears immediately in the **SONUÇ** (Output) field.
+3. Click **⇄ Değiştir** (Swap) to reverse the direction and move the current output into the input field.
+4. Click **Metni Kopyala** (Copy Text) to copy the generated text to your clipboard.
 
-## Mimari Yapı
+## Architecture
 
-| Bileşen                  | Tür       | Sorumluluk                                                                                                                                     |
-| :----------------------- | :-------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tr_to_greek(text: str)` | Fonksiyon | Türkçe metni düzenli ifadeler (`re.sub`) ve karakter eşleme tabloları kullanarak fonetik Grek karşılığına dönüştürür.                          |
-| `greek_to_tr(text: str)` | Fonksiyon | Grek metnindeki bileşik sesleri, bağlamsal `γ`/`ι` kurallarını ve tekil harfleri tersine çevirerek Türkçe metin üretir.                        |
-| `TransliterationApp`     | Sınıf     | `tkinter` arayüz bileşenlerini, klavye/buton olay dinleyicilerini (`on_text_change`, `swap_modes`, `copy_output`) ve durum yönetimini yürütür. |
+| Component                | Type     | Responsibility                                                                                                                               |
+| :----------------------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tr_to_greek(text: str)` | Function | Converts Turkish text into its phonetic Greek representation using regular expressions (`re.sub`) and character mapping tables.              |
+| `greek_to_tr(text: str)` | Function | Reverses Greek compound sounds, contextual `γ`/`ι` rules, and single characters back into Turkish text.                                      |
+| `TransliterationApp`     | Class    | Manages the `tkinter` UI components, keyboard/button event listeners (`on_text_change`, `swap_modes`, `copy_output`), and application state. |
 
-## Fonetik Eşleme Kuralları
+## Phonetic Mapping Rules
 
-| Türkçe                     | Grek               | İşlem Önceliği ve Fonetik Mantık                                                                                            |
-| :------------------------- | :----------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| `nd` / `nt`                | `νντ` / `νθ`       | `d` (`ντ`) sesi ile çakışmayı önlemek için tekil harflerden önce işlenir.                                                   |
-| `va` / `ev, ef` / `av, af` | `υα` / `ευ` / `αυ` | Diftong ve ses benzerliği kuralları kapsamında öncelikli dönüştürülür.                                                      |
-| `y`                        | `ι`                | `g` (`γ`) sesiyle karışmaması için yarı-ünlü `ι` karakterine eşlenir; geri dönüşümde ünlü komşuluğuna göre tekrar `y` olur. |
-| `b` / `d`                  | `μπ` / `ντ`        | Modern Grek fonetiğindeki ötümlü patlamalı karşılıklar.                                                                     |
-| `c` / `ç`                  | `τζ` / `τσ`        | Birleşik sürtünmeli ses eşlemeleri.                                                                                         |
-| `g` / `ğ`                  | `γ`                | Geri dönüşümde ince ünlüler (`υ, ε, ι, ω`) önünde `g`, `α`/`η` arasında `ğ` olarak ayrıştırılır.                            |
-| `u` / `ü`                  | `ου` / `υ`         | Yuvarlak ünlü ayrımı.                                                                                                       |
-| `s` / `ş`                  | `σ` / `ς`          | Kelime sonundaki standart `σ` karakteri otomatik olarak final sigma (`ς`) formuna çevrilir.                                 |
-| `ı` / `i`                  | `η` / `ι`          | Düz ünlü ayrımı.                                                                                                            |
-| `o` / `ö`                  | `ο` / `ω`          | Orta-geniş ünlü ayrımı.                                                                                                     |
+| Turkish                    | Greek              | Processing Priority & Phonetic Logic                                                                                          |
+| :------------------------- | :----------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| `nd` / `nt`                | `νντ` / `νθ`       | Processed before single characters to prevent collision with the `d` (`ντ`) mapping.                                          |
+| `va` / `ev, ef` / `av, af` | `υα` / `ευ` / `αυ` | Prioritized under diphthong and phonetic similarity rules.                                                                    |
+| `y`                        | `ι`                | Mapped to semivowel `ι` to avoid confusion with `g` (`γ`); restored to `y` during reverse conversion when adjacent to vowels. |
+| `b` / `d`                  | `μπ` / `ντ`        | Voiced plosive equivalents in Modern Greek phonetics.                                                                         |
+| `c` / `ç`                  | `τζ` / `τσ`        | Affricate sound mappings.                                                                                                     |
+| `g` / `ğ`                  | `γ`                | Resolved as `g` before front/rounded vowels (`υ, ε, ι, ω`) and as `ğ` between `α`/`η` during reverse conversion.              |
+| `u` / `ü`                  | `ου` / `υ`         | Rounded vowel distinction.                                                                                                    |
+| `s` / `ş`                  | `σ` / `ς`          | Word-final standard `σ` is automatically converted to final sigma (`ς`).                                                      |
+| `ı` / `i`                  | `η` / `ι`          | Unrounded close vowel distinction.                                                                                            |
+| `o` / `ö`                  | `ο` / `ω`          | Mid vowel distinction.                                                                                                        |
 
-## Sınırlamalar
+## Limitations
 
-- Dönüşüm kuralları Modern Grek telaffuz temelli fonetik yakınlığa dayanır; tarihsel Antik Grek ortografisi veya aksan işaretleri (tonos/spiritus) üretmez.
-- Birebir tersine çevrimlerde (`TR → Grek → TR`), aynı Grek karakterine eşlenen bazı Türkçe harfler (örneğin `j` ve `z` → `ζ`, `v` ve `va` bağlamı) bağlama bağlı olarak farklılaşabilir.
+- Conversion rules are based on phonetic approximation in Modern Greek pronunciation and do not generate historical Ancient Greek orthography or diacritics (tonos/spiritus).
+- In round-trip conversions (`TR → Greek → TR`), Turkish characters mapped to the same Greek letter (such as `j` and `z` → `ζ`, or `v` and `va` contexts) may resolve differently depending on surrounding context.
